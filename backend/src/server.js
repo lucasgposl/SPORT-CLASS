@@ -1,6 +1,6 @@
 import dotenv from 'dotenv';
 import app from './app.js';
-import sequelize from './config/database.js';
+import { sequelize } from './models/index.js';
 
 dotenv.config();
 
@@ -12,11 +12,16 @@ async function iniciarServidor() {
 
     console.log('Conexão com PostgreSQL estabelecida.');
 
+    await sequelize.sync();
+
+    console.log('Modelos sincronizados com o banco de dados.');
+
     app.listen(PORT, () => {
       console.log(`Sport Class API executando na porta ${PORT}.`);
     });
+
   } catch (erro) {
-    console.error('Erro ao conectar ao PostgreSQL:', erro.message);
+    console.error('Erro ao iniciar o servidor:', erro);
     process.exit(1);
   }
 }
